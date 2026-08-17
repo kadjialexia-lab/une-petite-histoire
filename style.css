@@ -1,0 +1,1081 @@
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+
+    --background: #090a12;
+
+    --background-soft: #10121e;
+
+    --text: #f4f1ea;
+
+    --text-soft: #b8b6bd;
+
+    --gold: #d7bd87;
+
+    --gold-light: #ead9ae;
+
+    --border: rgba(255, 255, 255, 0.12);
+
+    --glass: rgba(255, 255, 255, 0.04);
+
+    --shadow: rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family: "Inter", sans-serif;
+
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(72, 70, 110, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(120, 92, 55, 0.12),
+            transparent 35%
+        ),
+        var(--background);
+
+}
+
+
+/* Light orbs */
+
+.gradient-orb {
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.15;
+
+    animation: floating 12s ease-in-out infinite alternate;
+
+}
+
+
+.orb-one {
+
+    top: -200px;
+    left: -150px;
+
+    background: #56547d;
+
+}
+
+
+.orb-two {
+
+    right: -200px;
+    bottom: -200px;
+
+    background: #94794e;
+
+    animation-delay: 3s;
+
+}
+
+
+@keyframes floating {
+
+    from {
+
+        transform: translate3d(0, 0, 0);
+
+    }
+
+    to {
+
+        transform: translate3d(50px, -30px, 0);
+
+    }
+
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+}
+
+
+.star {
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border-radius: 50%;
+
+    animation: twinkle 4s ease-in-out infinite;
+
+}
+
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+
+        opacity: 0.15;
+
+    }
+
+    50% {
+
+        opacity: 0.8;
+
+    }
+
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.intro-screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+
+}
+
+
+.intro-content {
+
+    max-width: 800px;
+
+    animation: introAppear 1.8s ease forwards;
+
+}
+
+
+@keyframes introAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.small-label {
+
+    color: var(--gold);
+
+    font-size: 0.75rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.35em;
+
+    margin-bottom: 25px;
+
+}
+
+
+.intro-content h1 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(3rem, 8vw, 6.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    margin-bottom: 30px;
+
+}
+
+
+.intro-subtitle {
+
+    max-width: 560px;
+
+    margin: auto;
+
+    color: var(--text-soft);
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+    font-weight: 300;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+.primary-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+    padding: 15px 25px;
+
+    border: 1px solid rgba(215, 189, 135, 0.5);
+
+    border-radius: 50px;
+
+    background: rgba(215, 189, 135, 0.08);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    font-size: 0.85rem;
+
+    letter-spacing: 0.08em;
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        border-color 0.4s ease;
+
+}
+
+
+.primary-button:hover {
+
+    transform: translateY(-3px);
+
+    background: rgba(215, 189, 135, 0.16);
+
+    border-color: var(--gold);
+
+}
+
+
+.arrow {
+
+    color: var(--gold);
+
+    font-size: 1.1rem;
+
+}
+
+
+.secondary-button {
+
+    padding: 12px 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: var(--text-soft);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+}
+
+
+.secondary-button:hover {
+
+    color: var(--text);
+
+    border-color: rgba(255, 255, 255, 0.3);
+
+    transform: translateY(-2px);
+
+}
+
+
+.icon-button {
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    background: var(--glass);
+
+    color: var(--gold-light);
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+
+.icon-button:hover {
+
+    background: rgba(255, 255, 255, 0.08);
+
+}
+
+
+/* =========================================
+   SCROLL HINT
+========================================= */
+
+.scroll-hint {
+
+    position: absolute;
+
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+}
+
+
+.scroll-hint span {
+
+    display: block;
+
+    width: 1px;
+    height: 50px;
+
+    background: linear-gradient(
+        transparent,
+        var(--gold)
+    );
+
+    animation: scrollAnimation 2s infinite;
+
+}
+
+
+@keyframes scrollAnimation {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translateY(-10px);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+}
+
+
+/* =========================================
+   STORY
+========================================= */
+
+.story {
+
+    min-height: 100vh;
+
+    padding: 40px 7vw 50px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.story.hidden,
+.final-screen.hidden {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.progress-container {
+
+    width: min(850px, 100%);
+
+    margin: 0 auto;
+
+}
+
+
+.progress-info {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    color: var(--text-soft);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.08em;
+
+}
+
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 2px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+}
+
+
+#progressFill {
+
+    width: 16.66%;
+
+    height: 100%;
+
+    background: var(--gold);
+
+    transition: width 0.8s ease;
+
+}
+
+
+/* =========================================
+   SCENE
+========================================= */
+
+.scene {
+
+    flex: 1;
+
+    width: min(900px, 100%);
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+
+.scene-content {
+
+    width: 100%;
+
+    padding: 70px 20px;
+
+}
+
+
+.scene-content.enter {
+
+    animation: sceneEnter 1s ease forwards;
+
+}
+
+
+@keyframes sceneEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.scene-number {
+
+    color: var(--gold);
+
+    text-transform: uppercase;
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.3em;
+
+    margin-bottom: 25px;
+
+}
+
+
+.scene-title {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin-bottom: 35px;
+
+}
+
+
+.story-text {
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    color: var(--text-soft);
+
+    font-size: clamp(1rem, 2vw, 1.2rem);
+
+    font-weight: 300;
+
+    line-height: 2;
+
+}
+
+
+.story-line {
+
+    margin: 10px 0;
+
+}
+
+
+.highlight {
+
+    color: var(--gold-light);
+
+}
+
+
+.strong-message {
+
+    margin: 50px auto;
+
+    max-width: 750px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2rem, 5vw, 4rem);
+
+    line-height: 1.3;
+
+    font-style: italic;
+
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   QUALITIES
+========================================= */
+
+.qualities {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 300px;
+
+}
+
+
+.quality {
+
+    display: none;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2.5rem, 7vw, 5rem);
+
+    color: var(--text);
+
+    animation: qualityAppear 1s ease forwards;
+
+}
+
+
+.quality.active {
+
+    display: block;
+
+}
+
+
+@keyframes qualityAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.94) translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1) translateY(0);
+
+    }
+
+}
+
+
+.quality-icon {
+
+    display: block;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navigation {
+
+    width: min(900px, 100%);
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+/* =========================================
+   FINAL SCREEN
+========================================= */
+
+.final-screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+
+}
+
+
+.final-content {
+
+    max-width: 800px;
+
+    animation: finalAppear 2s ease forwards;
+
+}
+
+
+@keyframes finalAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.final-symbol {
+
+    color: var(--gold);
+
+    font-size: 1.5rem;
+
+    margin-bottom: 40px;
+
+}
+
+
+.final-small {
+
+    max-width: 550px;
+
+    margin: auto;
+
+    color: var(--text-soft);
+
+    line-height: 1.9;
+
+    font-size: 1rem;
+
+}
+
+
+.final-content h1 {
+
+    margin-top: 45px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(4rem, 10vw, 8rem);
+
+    font-weight: 400;
+
+}
+
+
+.heart {
+
+    font-size: 2rem;
+
+    margin: 20px 0 35px;
+
+    animation: heartbeat 2s ease-in-out infinite;
+
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+
+.final-note {
+
+    color: var(--text-soft);
+
+    line-height: 2;
+
+    font-size: 0.95rem;
+
+}
+
+
+.restart {
+
+    margin-top: 40px;
+
+}
+
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+.typewriter {
+
+    overflow: hidden;
+
+    border-right: 1px solid var(--gold);
+
+    white-space: nowrap;
+
+    margin: 0 auto;
+
+    animation:
+        typing 3s steps(45, end),
+        blink 0.8s infinite;
+
+}
+
+
+@keyframes typing {
+
+    from {
+
+        width: 0;
+
+    }
+
+    to {
+
+        width: 100%;
+
+    }
+
+}
+
+
+@keyframes blink {
+
+    50% {
+
+        border-color: transparent;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .story {
+
+        padding: 25px 20px 30px;
+
+    }
+
+
+    .scene-content {
+
+        padding: 50px 10px;
+
+    }
+
+
+    .navigation {
+
+        gap: 10px;
+
+    }
+
+
+    .primary-button,
+    .secondary-button {
+
+        font-size: 0.75rem;
+
+    }
+
+
+    .quality {
+
+        font-size: 2.7rem;
+
+    }
+
+
+    .intro-content h1 {
+
+        font-size: 3.5rem;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* =========================================
+   PAGE TRANSITIONS
+========================================= */
+
+.fade-out {
+
+    animation: pageFadeOut 0.8s ease forwards;
+
+}
+
+
+@keyframes pageFadeOut {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0;
+
+    }
+
+}

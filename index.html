@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090a12">
+
+    <title>Une petite histoire...</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         BACKGROUND
+    ========================== -->
+
+    <div class="background">
+
+        <div class="gradient-orb orb-one"></div>
+        <div class="gradient-orb orb-two"></div>
+
+        <div class="stars" id="stars"></div>
+
+    </div>
+
+
+    <!-- =========================
+         AUDIO
+    ========================== -->
+
+    <audio id="backgroundMusic"
+           src="assets/music/background.m4a" type="audio/mp4"
+           loop
+           preload="auto">
+    </audio>
+
+
+    <!-- =========================
+         INTRO
+    ========================== -->
+
+    <section id="intro" class="intro-screen">
+
+        <div class="intro-content">
+
+            <div class="small-label">
+                Une histoire
+            </div>
+
+            <h1>
+                Une petite histoire...
+            </h1>
+
+            <p class="intro-subtitle">
+                Certaines rencontres arrivent simplement...
+                et finissent par laisser une trace.
+            </p>
+
+            <button id="startButton" class="primary-button">
+                <span>Commencer</span>
+                <span class="arrow">→</span>
+            </button>
+
+        </div>
+
+        <div class="scroll-hint">
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STORY
+    ========================== -->
+
+    <main id="story" class="story hidden">
+
+        <!-- Progression -->
+
+        <div class="progress-container">
+
+            <div class="progress-info">
+
+                <span id="sceneCounter">
+                    1 / 6
+                </span>
+
+                <button id="musicButton"
+                        class="icon-button"
+                        aria-label="Activer ou désactiver la musique">
+
+                    <span id="musicIcon">♫</span>
+
+                </button>
+
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SCENE CONTENT
+        ========================== -->
+
+        <section id="scene"
+                 class="scene">
+
+            <div id="sceneContent"
+                 class="scene-content">
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             NAVIGATION
+        ========================== -->
+
+        <div class="navigation">
+
+            <button id="prevButton"
+                    class="secondary-button">
+                ← Retour
+            </button>
+
+            <button id="nextButton"
+                    class="primary-button">
+                Suivant →
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FINAL SCREEN
+    ========================== -->
+
+    <section id="finalScreen"
+             class="final-screen hidden">
+
+        <div class="final-content">
+
+            <div class="final-symbol">
+                ✦
+            </div>
+
+            <p class="final-small">
+                Et peut-être que certaines personnes
+                ne réalisent jamais l'impact qu'elles ont...
+            </p>
+
+            <h1>
+                Merci.
+            </h1>
+
+            <div class="heart">
+                ❤️
+            </div>
+
+            <p class="final-note">
+                Pour les encouragements.<br>
+                Pour les conseils.<br>
+                Pour avoir fait ressortir une autre version de moi.
+            </p>
+
+            <button id="restartButton"
+                    class="secondary-button restart">
+                ↻ Relire l'histoire
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
